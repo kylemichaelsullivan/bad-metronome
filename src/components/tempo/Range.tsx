@@ -12,7 +12,7 @@ function Range() {
 			max={250}
 			step={5}
 			title='Select Tempo'
-			onChange={e => handleBpmChange(parseInt(e.target.value))}
+			onChange={(e) => handleBpmChange(parseInt(e.target.value))}
 			value={bpm}
 			id='bpm-slider'
 		/>

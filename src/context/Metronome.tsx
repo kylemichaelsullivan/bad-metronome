@@ -1,6 +1,7 @@
 import {
 	useState,
 	useEffect,
+	useCallback,
 	createContext,
 	useContext,
 	type Dispatch,
@@ -20,9 +21,7 @@ type MetronomeContextType = {
 	setBpm: Dispatch<SetStateAction<number>>;
 };
 
-const MetronomeContext = createContext<MetronomeContextType | undefined>(
-	undefined,
-);
+const MetronomeContext = createContext<MetronomeContextType | undefined>(undefined);
 
 type MetronomeProviderProps = {
 	children: ReactNode;
@@ -34,14 +33,17 @@ export const MetronomeProvider = ({ children }: MetronomeProviderProps) => {
 	const [bpm, setBpm] = useState(GETbpm ? parseFloat(GETbpm) : 120);
 	const [isRunning, setIsRunning] = useState(false);
 
-	const toggleIsRunning = () => setIsRunning(!isRunning);
+	const toggleIsRunning = useCallback(() => setIsRunning(!isRunning), [isRunning]);
 	const startIsRunning = () => setIsRunning(true);
-	const stopIsRunning = () => setIsRunning(false);
+	const stopIsRunning = useCallback(() => setIsRunning(false), []);
 
-	const handleBpmChange = (updated: number) => {
-		stopIsRunning();
-		setBpm(updated);
-	};
+	const handleBpmChange = useCallback(
+		(updated: number) => {
+			stopIsRunning();
+			setBpm(updated);
+		},
+		[stopIsRunning],
+	);
 
 	useEffect(() => {
 		const handleKeyUp = (e: KeyboardEvent) => {
@@ -74,7 +76,7 @@ export const MetronomeProvider = ({ children }: MetronomeProviderProps) => {
 		return () => {
 			window.removeEventListener('keyup', handleKeyUp);
 		};
-	}, [bpm, isRunning]);
+	}, [bpm, handleBpmChange, stopIsRunning, toggleIsRunning]);
 
 	return (
 		<MetronomeContext.Provider

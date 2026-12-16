@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { useMetronome } from '../context/Metronome';
 
@@ -10,7 +10,7 @@ function Flasher() {
 	const averagesDenominator = 3; // lower: easier to set; higher: more timestamps
 	const pulse = (60 / bpm) * 1000; // the metronome's period (in ms)
 
-	const beep = () => {
+	const beep = useCallback(() => {
 		const context = new AudioContext();
 		const o = context.createOscillator();
 		o.type = 'sine';
@@ -19,19 +19,19 @@ function Flasher() {
 		setTimeout(() => {
 			o.stop();
 		}, 100);
-	};
+	}, []);
 
-	const flash = () => {
+	const flash = useCallback(() => {
 		setIsLit(true);
 		setTimeout(() => {
 			setIsLit(false);
 		}, 100);
-	};
+	}, []);
 
-	const beat = () => {
+	const beat = useCallback(() => {
 		beep();
 		flash();
-	};
+	}, [beep, flash]);
 
 	const moreThanASecond = (t: number) => t > 1000;
 	const clearTaps = () => setTaps([]);
@@ -50,9 +50,7 @@ function Flasher() {
 					diffs.splice(0, diffs.length - 2);
 					setBpm(
 						Math.round(
-							60000 /
-								(diffs.reduce((accumulator, value) => accumulator + value, 0) /
-									diffs.length),
+							60000 / (diffs.reduce((accumulator, value) => accumulator + value, 0) / diffs.length),
 						),
 					);
 				}
@@ -75,7 +73,7 @@ function Flasher() {
 		}, pulse);
 
 		return () => clearInterval(interval);
-	}, [isRunning, bpm]);
+	}, [isRunning, pulse, beat]);
 
 	return (
 		<button

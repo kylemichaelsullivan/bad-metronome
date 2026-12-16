@@ -1,6 +1,6 @@
-function Footer() {
-	const year = new Date().getFullYear();
+const year = new Date().getFullYear();
 
+function Footer() {
 	return (
 		<footer className='Footer items-center border-t-2 border-black p-2'>
 			<p>{`Beer City Bands © ${year}`}</p>

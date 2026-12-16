@@ -15,5 +15,5 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 			<App />
 			<SpeedInsights />
 		</MetronomeProvider>
-	</React.StrictMode>
+	</React.StrictMode>,
 );

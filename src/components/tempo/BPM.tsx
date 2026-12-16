@@ -11,7 +11,7 @@ function BPM() {
 			min={bpm_min}
 			max={bpm_max}
 			step={1}
-			onChange={e => handleBpmChange(parseInt(e.target.value))}
+			onChange={(e) => handleBpmChange(parseInt(e.target.value))}
 			value={bpm}
 			aria-label='Beats Per Minute'
 			id='bpm-number'
