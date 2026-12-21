@@ -1,27 +1,75 @@
 @import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* First-paint brand defaults; ColorsProvider overwrites these per palette and theme. */
 :root {
 	--c-primary: #4168e1;
+	--c-on-primary: #ffffff;
+	--c-primary-ink: #4168e1;
+	--c-secondary: #000000;
+	--c-wash: rgba(65, 104, 225, 0.08);
 	--c-transparent: #ffffff05;
+	background-color: #ffffff;
+	color: #111827;
+	accent-color: var(--c-primary-ink);
+}
+
+.dark {
+	background-color: #0d090e;
+	color: #faf9fc;
+}
+
+::selection {
+	background-color: var(--c-primary);
+	color: var(--c-on-primary);
+}
+
+:focus-visible {
+	outline: 2px solid var(--c-primary-ink);
+	outline-offset: 2px;
 }
 
 .Body {
-	min-height: calc(100vh - 7.75rem);
+	min-height: calc(100vh - 8.25rem);
 }
 
 .Flasher {
-	background: #000;
+	background: radial-gradient(circle at 35% 30%, #2a2a32 0%, #111116 65%, #050507 100%);
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
 	max-width: 90vw;
 	max-height: 90vh;
+	transition:
+		transform 120ms ease-out,
+		box-shadow 120ms ease-out,
+		background-color 120ms ease-out;
+}
+
+.dark .Flasher {
+	background: radial-gradient(circle at 35% 30%, #34303c 0%, #18141e 65%, #0b090e 100%);
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
 .Flasher.is-lit {
-	background-color: var(--c-primary);
-	animation: blink 0.095s linear 1;
+	background: radial-gradient(
+		circle at 38% 32%,
+		color-mix(in srgb, var(--c-primary) 45%, #ffffff) 0%,
+		var(--c-primary) 55%,
+		color-mix(in srgb, var(--c-primary) 80%, #000000) 100%
+	);
+	box-shadow:
+		0 0 0.75rem 0.15rem var(--c-primary),
+		0 0 2.25rem 0.45rem color-mix(in srgb, var(--c-primary) 65%, transparent),
+		inset 0 0 0.5rem rgba(255, 255, 255, 0.45);
+	animation: flash-pulse var(--flash-duration, 120ms) cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
-@keyframes blink {
-	50% {
-		opacity: 0.5;
+@keyframes flash-pulse {
+	0% {
+		transform: scale(1.08);
+		filter: brightness(1.2);
+	}
+	100% {
+		transform: scale(1);
+		filter: brightness(1);
 	}
 }

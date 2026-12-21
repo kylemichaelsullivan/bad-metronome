@@ -24,7 +24,7 @@ export default defineConfig({
 			'react/exhaustive-deps': 'warn',
 			'react/only-export-components': [
 				'warn',
-				{ allowConstantExport: true, allowExportNames: ['useMetronome'] },
+				{ allowConstantExport: true, allowExportNames: ['useMetronome', 'useColors', 'useTheme'] },
 			],
 			'react/rules-of-hooks': 'error',
 			'vite-plus/prefer-vite-plus-imports': 'error',

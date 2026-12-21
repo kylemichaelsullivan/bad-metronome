@@ -3,7 +3,9 @@ import ReactDOM from 'react-dom/client';
 
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
+import { ColorsProvider } from './context/Colors.tsx';
 import { MetronomeProvider } from './context/Metronome.tsx';
+import { ThemeProvider } from './context/Theme.tsx';
 
 import App from './App.tsx';
 
@@ -11,9 +13,13 @@ import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
 	<React.StrictMode>
-		<MetronomeProvider>
-			<App />
-			<SpeedInsights />
-		</MetronomeProvider>
+		<ThemeProvider>
+			<ColorsProvider>
+				<MetronomeProvider>
+					<App />
+					<SpeedInsights />
+				</MetronomeProvider>
+			</ColorsProvider>
+		</ThemeProvider>
 	</React.StrictMode>,
 );
