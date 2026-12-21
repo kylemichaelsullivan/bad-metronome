@@ -17,6 +17,7 @@ type MetronomeContextType = {
 	isRunning: boolean;
 	toggleIsRunning: MouseEventHandler<HTMLElement>;
 	startIsRunning: () => void;
+	stopIsRunning: () => void;
 	handleBpmChange: (updated: number) => void;
 	setBpm: Dispatch<SetStateAction<number>>;
 };
@@ -85,6 +86,7 @@ export const MetronomeProvider = ({ children }: MetronomeProviderProps) => {
 				isRunning,
 				toggleIsRunning,
 				startIsRunning,
+				stopIsRunning,
 				handleBpmChange,
 				setBpm,
 			}}
