@@ -11,7 +11,7 @@ export const CONTRAST_D_MIN = 2;
 
 /** Page background behind borders (Secondary); palettes are graded against it. */
 export const SURFACE_PAGE = '#ffffff';
-/** Dark Mode page background; colors are lifted to stay legible on it. */
+/** Dark Mode page background. */
 export const SURFACE_DARK = '#0d090e';
 /** Unlit Flasher fill behind the beat flash (Dominant). */
 export const SURFACE_UNLIT = '#000000';

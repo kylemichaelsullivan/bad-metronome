@@ -156,7 +156,7 @@ function Flasher() {
 			type='button'
 			className={`Flasher${
 				isRunning && isLit ? ' is-lit' : ''
-			} h-14 w-14 cursor-pointer rounded-full border border-(--c-secondary) hover:ring-2 hover:ring-(--c-primary-ink)`}
+			} size-28 cursor-pointer rounded-full`}
 			style={{ '--flash-duration': `${flashDuration}ms` } as CSSProperties}
 			data-beat={beatCount}
 			title='Tap Tempo'

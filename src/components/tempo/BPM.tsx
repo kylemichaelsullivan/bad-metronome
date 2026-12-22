@@ -6,7 +6,7 @@ function BPM() {
 	return (
 		<input
 			type='number'
-			className='BPM w-16 border border-(--c-secondary) bg-transparent p-1'
+			className='BPM w-16 rounded-md border-2 border-(--c-on-secondary) bg-(--c-primary) px-2 py-1 text-center font-semibold text-(--c-on-primary)'
 			name='bpm-number'
 			min={bpm_min}
 			max={bpm_max}

@@ -129,10 +129,10 @@ function ThemeSelector() {
 			<button
 				type='button'
 				className={cx(
-					'flex size-8 cursor-pointer items-center justify-center rounded-full border border-(--c-secondary) text-sm transition duration-200',
+					'flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-(--c-on-secondary) text-sm transition duration-200',
 					isOpen
-						? 'bg-(--c-primary) text-(--c-on-primary)'
-						: 'bg-transparent text-(--c-primary-ink) hover:bg-(--c-wash)',
+						? 'scale-105 bg-(--c-primary) text-(--c-on-primary)'
+						: 'bg-(--c-primary) text-(--c-on-primary) hover:scale-105',
 				)}
 				title={`Color Mode: ${currentOption.label}`}
 				aria-label={`Color Mode: ${currentOption.label}`}
@@ -156,7 +156,7 @@ function ThemeSelector() {
 						role='menu'
 						aria-label='Color Mode'
 						className={cx(
-							'flex items-center gap-0.5 rounded-full border border-(--c-secondary) bg-white p-0.5 shadow-md dark:bg-[#0d090e]',
+							'flex items-center gap-0.5 rounded-full border-2 border-(--c-primary) bg-(--c-secondary) p-0.5 shadow-md',
 							direction === 'right' ? 'flex-row' : 'flex-col',
 						)}
 					>
@@ -172,7 +172,7 @@ function ThemeSelector() {
 										'flex size-7 cursor-pointer items-center justify-center rounded-full text-sm transition duration-200',
 										selected
 											? 'bg-(--c-primary) text-(--c-on-primary)'
-											: 'text-gray-600 hover:bg-(--c-wash) hover:text-(--c-primary-ink) dark:text-gray-400',
+											: 'text-(--c-on-secondary) hover:bg-(--c-primary) hover:text-(--c-on-primary)',
 									)}
 									title={option.label}
 									aria-label={option.label}

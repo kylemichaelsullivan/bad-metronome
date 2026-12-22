@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
 
 function Footer() {
 	return (
-		<footer className='Footer grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t-2 border-(--c-secondary) bg-(--c-wash) p-2'>
+		<footer className='Footer grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t-4 border-(--c-primary) p-2'>
 			<div className='justify-self-start'>
 				<ThemeSelector />
 			</div>

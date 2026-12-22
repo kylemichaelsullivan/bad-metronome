@@ -1,11 +1,4 @@
-import {
-	ensureContrastOn,
-	parseHexColor,
-	pickOnColor,
-	SURFACE_DARK,
-	SURFACE_PAGE,
-	WCAG_AA_UI,
-} from './contrast';
+import { pickOnColor } from './contrast';
 import { crayonByIdOrNull, isCrayonId } from './crayola-64';
 import type { ColorRole } from './contrast';
 import type { CrayonId } from './crayola-64';
@@ -69,32 +62,22 @@ export function swapAccentColors(
 
 export type ThemeMode = 'light' | 'dark';
 
-function rgba(hex: string, alpha: number): string {
-	const { r, g, b } = parseHexColor(hex);
-	return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
-
 /**
- * CSS custom properties for a palette in one theme:
- * - `--c-primary` / `--c-on-primary`: Dominant as painted (beat flash, filled chips) and its ink.
- * - `--c-primary-ink`: Dominant lifted to 3:1 on the page (icons, hover text, rings, slider).
- * - `--c-secondary`: borders; Dark Mode lifts it to 3:1 so Black borders stay visible.
- * - `--c-wash`: faint Dominant tint behind the header and footer.
+ * CSS custom properties for a palette, identical in Light and Dark Mode:
+ * - `--c-primary` / `--c-on-primary`: Dominant exactly as picked and its readable ink.
+ * - `--c-secondary` / `--c-on-secondary`: Secondary exactly as picked and its readable ink.
  */
 export function colorPreferenceVars(
 	dominantId: AccentColorId,
 	secondaryId: AccentColorId,
-	theme: ThemeMode,
 ): Record<string, string> {
 	const dominant = resolveAccentDisplay(dominantId, 'dominant').hex;
 	const secondary = resolveAccentDisplay(secondaryId, 'secondary').hex;
-	const page = theme === 'dark' ? SURFACE_DARK : SURFACE_PAGE;
 	return {
 		'--c-primary': dominant,
 		'--c-on-primary': pickOnColor(dominant),
-		'--c-primary-ink': ensureContrastOn(dominant, page, WCAG_AA_UI),
-		'--c-secondary': theme === 'dark' ? ensureContrastOn(secondary, page, WCAG_AA_UI) : secondary,
-		'--c-wash': rgba(dominant, theme === 'dark' ? 0.14 : 0.08),
+		'--c-secondary': secondary,
+		'--c-on-secondary': pickOnColor(secondary),
 	};
 }
 
@@ -102,10 +85,9 @@ export function colorPreferenceVars(
 export function applyColorPreferenceVars(
 	dominantId: AccentColorId,
 	secondaryId: AccentColorId,
-	theme: ThemeMode,
 	root: HTMLElement = document.documentElement,
 ): void {
-	const vars = colorPreferenceVars(dominantId, secondaryId, theme);
+	const vars = colorPreferenceVars(dominantId, secondaryId);
 	for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
 
 	let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');

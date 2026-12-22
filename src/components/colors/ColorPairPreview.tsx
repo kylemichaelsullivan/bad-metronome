@@ -57,25 +57,40 @@ function ColorPairPreview({
 				/>
 			</fieldset>
 			<div
-				className='ColorPairPlayPreview flex flex-col overflow-hidden rounded-lg border-2 bg-white'
+				className='ColorPairPlayPreview flex flex-col overflow-hidden rounded-lg border-2'
 				style={{ borderColor: secondary.hex }}
 				aria-hidden='true'
 				data-testid='color-pair-play-preview'
 			>
-				<div className='h-3 border-b-2' style={{ borderColor: secondary.hex }} />
-				<div className='flex items-center justify-center gap-6 p-3'>
+				<div
+					className='h-3 border-b-2'
+					style={{
+						borderColor: secondary.hex,
+						backgroundColor: dominant.hex,
+					}}
+				/>
+				<div
+					className='m-1.5 flex items-center justify-center gap-6 rounded-md border-2 p-3'
+					style={{ backgroundColor: secondary.hex, borderColor: dominant.hex }}
+				>
 					<span
-						className='size-10 rounded-full border bg-black'
-						style={{ borderColor: secondary.hex }}
+						className='size-10 rounded-full bg-black'
+						style={{ boxShadow: `0 0 0 3px ${dominant.hex}` }}
 						title='Unlit'
 					/>
 					<span
-						className='size-10 rounded-full border'
-						style={{ backgroundColor: dominant.hex, borderColor: secondary.hex }}
+						className='size-10 rounded-full'
+						style={{ backgroundColor: dominant.hex }}
 						title='Beat'
 					/>
 				</div>
-				<div className='h-3 border-t-2' style={{ borderColor: secondary.hex }} />
+				<div
+					className='h-3 border-t-2'
+					style={{
+						borderColor: dominant.hex,
+						backgroundColor: secondary.hex,
+					}}
+				/>
 			</div>
 		</div>
 	);

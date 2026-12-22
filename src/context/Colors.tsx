@@ -15,8 +15,6 @@ import {
 	type AccentColorId,
 } from '../lib/colors';
 
-import { useTheme } from './Theme';
-
 type ColorsContextType = {
 	dominantColor: AccentColorId;
 	secondaryColor: AccentColorId;
@@ -51,13 +49,12 @@ function writeStored(key: string, value: AccentColorId) {
 }
 
 export const ColorsProvider = ({ children }: { children: ReactNode }) => {
-	const { resolvedTheme } = useTheme();
 	const [dominantColor, setDominantColor] = useState(() => readStored(STORAGE_KEYS.dominant));
 	const [secondaryColor, setSecondaryColor] = useState(() => readStored(STORAGE_KEYS.secondary));
 
 	useEffect(() => {
-		applyColorPreferenceVars(dominantColor, secondaryColor, resolvedTheme);
-	}, [dominantColor, secondaryColor, resolvedTheme]);
+		applyColorPreferenceVars(dominantColor, secondaryColor);
+	}, [dominantColor, secondaryColor]);
 
 	useEffect(() => {
 		writeStored(STORAGE_KEYS.dominant, dominantColor);

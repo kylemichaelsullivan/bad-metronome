@@ -15,7 +15,7 @@ function ColorPickerButton() {
 		<>
 			<button
 				type='button'
-				className='ColorPickerButton flex size-8 cursor-pointer items-center justify-center rounded-full border border-(--c-secondary) text-base text-(--c-primary-ink) transition duration-300 hover:bg-(--c-primary) hover:text-(--c-on-primary)'
+				className='ColorPickerButton flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-(--c-on-secondary) bg-(--c-primary) text-base text-(--c-on-primary) transition duration-300 hover:scale-105'
 				title='Colors'
 				aria-label='Colors'
 				aria-haspopup='dialog'

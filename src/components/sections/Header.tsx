@@ -8,7 +8,7 @@ function Header() {
 
 	return (
 		<header
-			className='Header flex h-20 cursor-pointer items-center justify-center gap-1 border-b-2 border-(--c-secondary) bg-(--c-wash) p-2'
+			className='Header flex h-20 cursor-pointer items-center justify-center gap-3 border-b-4 border-(--c-secondary) p-2'
 			title={`Click to ${isRunning ? 'Stop' : 'Start'}`}
 			onClick={toggleIsRunning}
 		>

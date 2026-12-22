@@ -39,13 +39,13 @@ function Modal({ open, title, onClose, children }: ModalProps) {
 		>
 			{open ? (
 				<div className='flex max-h-[min(90dvh,48rem)] flex-col'>
-					<div className='flex shrink-0 items-center justify-between gap-4 border-b border-(--c-secondary) bg-(--c-wash) px-4 py-3 sm:px-6'>
-						<h2 id={titleId} className='text-2xl font-bold text-gray-700 dark:text-gray-100'>
+					<div className='flex shrink-0 items-center justify-between gap-4 border-b-4 border-(--c-secondary) bg-(--c-primary) px-4 py-3 text-(--c-on-primary) sm:px-6'>
+						<h2 id={titleId} className='text-2xl font-bold'>
 							{title}
 						</h2>
 						<button
 							type='button'
-							className='flex size-10 cursor-pointer items-center justify-center rounded-full text-xl transition duration-300 hover:bg-gray-300 dark:hover:bg-gray-800'
+							className='flex size-10 cursor-pointer items-center justify-center rounded-full text-xl transition duration-300 hover:bg-(--c-secondary) hover:text-(--c-on-secondary)'
 							title='Close'
 							aria-label='Close'
 							onClick={onClose}

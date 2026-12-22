@@ -36,7 +36,7 @@ function ContrastScoreMeter({ rating, dominantHex, secondaryHex }: ContrastScore
 				</span>
 			</div>
 			<p id={captionId} className='text-xs text-gray-600 dark:text-gray-400'>
-				{`Weaker of flash on the unlit circle (${flash.ratio.toFixed(1)}:1) and borders on the light page (${borders.ratio.toFixed(1)}:1). Prefer A or B. Dark Mode lifts colors that would fade.`}
+				{`Weaker of flash on the unlit circle (${flash.ratio.toFixed(1)}:1) and borders on the light page (${borders.ratio.toFixed(1)}:1). Prefer A or B.`}
 			</p>
 		</div>
 	);
