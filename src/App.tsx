@@ -4,7 +4,7 @@ import Footer from './components/sections/Footer';
 
 function App() {
 	return (
-		<div className='App'>
+		<div className='App flex min-h-dvh flex-col'>
 			<Header />
 			<Body />
 			<Footer />

@@ -74,7 +74,7 @@ function ColorPairPreview({
 					style={{ backgroundColor: secondary.hex, borderColor: dominant.hex }}
 				>
 					<span
-						className='size-10 rounded-full bg-black'
+						className='size-10 rounded-full bg-white dark:bg-black'
 						style={{ boxShadow: `0 0 0 3px ${dominant.hex}` }}
 						title='Unlit'
 					/>

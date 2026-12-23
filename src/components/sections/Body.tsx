@@ -19,7 +19,7 @@ function Body() {
 	};
 
 	return (
-		<main className='Body flex w-full flex-col p-3' onClick={handleClick}>
+		<main className='Body flex w-full flex-1 flex-col p-3' onClick={handleClick}>
 			<div className='Stage mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-evenly rounded-2xl border-4 border-(--c-primary) p-6'>
 				<Flasher />
 				<Slider />
